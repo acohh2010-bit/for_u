@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at top,#5f8cff55 0%,transparent 45%),
+linear-gradient(180deg,#081229 0%,#0b1d47 60%,#050816 100%);
+z-index:-2;
+}
+.stars{
+position:fixed;
+inset:0;
+background-image:radial-gradient(white 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.3;
+animation:move 30s linear infinite;
+}
+
+@keyframes move{
+from{transform:translateY(0);}
+to{transform:translateY(40px);}
+}
+
+.page{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+opacity:0;
+pointer-events:none;
+transition:1s;
+overflow-y:auto;
+}
+
+.page.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.card{
+position:relative;
+overflow:hidden;
+width:min(90%,720px);
+padding:40px;
+border-radius:28px;
+background:rgba(255,255,255,.14);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.18);
+box-shadow:
+0 20px 60px rgba(0,0,0,.45),
+0 0 35px rgba(124,92,255,.25);
+text-align:center;
+}
+.card::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:28px;
+background:linear-gradient(135deg,
+rgba(124,92,255,.35),
+rgba(90,170,255,.25));
+filter:blur(35px);
+z-index:-1;
+}
+@media (max-width:768px){
+
+.page{
+align-items:flex-start;
+padding:25px 15px;
+}
+
+.card{
+width:100%;
+max-width:500px;
+margin:30px auto;
+padding:25px;
+}
+
+.gallery{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:20px;
+}
+
+.gallery img{
+width:220px;
+max-width:90%;
+}
+
+}
+h1{
+font-size:40px;
+font-weight:700;
+color:#ffffff;
+text-shadow:
+0 0 12px rgba(255,255,255,.4),
+0 0 25px rgba(124,92,255,.4);
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:32px;
+color:#f3f7ff;
+opacity:1;
+}
+button{
+margin-top:30px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+background:#7c5cff;
+color:#fff;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 20px rgba(124,92,255,.6);
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 35px rgba(124,92,255,.9);
+}
+
+button:active{
+transform:scale(.96);
+}
+
+.gallery img{
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.45);
+}
+
+.gallery img:hover{
+transform:scale(1.08) rotate(0deg);
+}
+
+.gallery{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin:25px 0;
+}
+
+.gallery img{
+width:170px;
+border:8px solid white;
+border-bottom:35px solid white;
+border-radius:5px;
+object-fit:cover;
+transform:rotate(-5deg);
+}
+
+.gallery img{
+width:170px;
+border:8px solid white;
+border-bottom:35px solid white;
+border-radius:5px;
+object-fit:cover;
+transform:rotate(-5deg);
+transition: .4s;
+box-shadow:0 10px 25px rgba(0,0,0,.45);
+}
+.gallery img:hover,
+.gallery img:active{
+transform:scale(1.12) rotate(0deg);
+box-shadow:0 20px 40px rgba(0,0,0,.6);
+z-index:10;
+}
+.gallery img{
+touch-action: manipulation;
+}
+
+#hearts span{
+position:fixed;
+bottom:-30px;
+animation:rise 7s linear forwards;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@media(max-width:768px){
+
+.gallery img{
+width:120px;
+transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.card{
+padding:25px;
+}
+.gallery{
+display:flex;
+gap:18px;
+overflow-x:auto;
+padding:10px;
+scroll-snap-type:x mandatory;
+}
+
+.gallery::-webkit-scrollbar{
+height:6px;
+}
+
+.gallery::-webkit-scrollbar-thumb{
+background:#7c5cff;
+border-radius:10px;
+}
+
+.gallery img{
+flex:0 0 auto;
+width:180px;
+scroll-snap-align:center;
+border:8px solid white;
+border-bottom:35px solid white;
+border-radius:5px;
+object-fit:cover;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div id="hearts"></div>
+
+<audio id="music" loop>
+<source src="nevermine.mp3">
+</audio>
+
+<!-- Halaman 1 -->
+
+<section class="page active">
+
+<div class="card">
+
+<h1>Hai 👋</h1>
+
+<p>
+
+Ada sesuatu yang mau aku kasih tauu.
+
+Semoga kamu suka yaa...
+
+❤️
+
+</p>
+
+<button onclick="next()">
+
+Buka
+
+</button>
+
+</div>
+
+</section>
+
+<!-- Halaman 2 -->
+
+<section class="page">
+
+<div class="card">
+
+<h1>Untuk Kamu</h1>
+
+<p>
+
+Website kecil ini aku buat khusus untuk seseorang yang sangat spesial.
+
+Terima kasih sudah hadir.
+
+✨
+
+</p>
+
+<button onclick="next()">
+
+Lanjut
+
+</button>
+
+</div>
+</section>
+
+<!-- Halaman 3 -->
+
+<section class="page">
+
+<div class="card">
+
+<h1>Memory 📸</h1>
+
+<div class="gallery">
+
+<img src="z2.jpg">
+
+<img src="z3.jpg">
+
+<img src="z1.jpg">
+
+</div>
+
+<p>"The little boy you once were has grown into someone truly admirable. 
+    Thank you for becoming a kind-hearted person. Never stop being the amazing man you are today."
+</p>
+
+<button onclick="next()">
+
+Masih Ada
+
+</button>
+</div>
+</section>
+
+<!-- Halaman 4 -->
+
+<section class="page">
+
+<div class="card">
+    <h1>💙 A Little Message</h1>
+<p>Nice to meet u.
+
+Mungkin kita belum saling mengenal dalam waktu yang lama,but aku bener-bener seneng karna jalan kita bisa ketemu. 
+Semoga pesan  kecil ini bisa 
+bikin kamu inget kalo kamu sebenernya udah ngelakuin yang terbaik sejauh ini.
+
+Hidup emang ga selalu selalu lurus kaya jalan tol, tetapi jangan sampe lupa betapa kuatnya dirimu hingga bisa sampai di titik ini. 
+Teruslah percaya pada dirimu sendiri, teruslah mengejar impianmu, dan jangan pernah berhenti menjadi
+ versi terbaik dari dirimu.
+
+Jaga dirimu baik-baik, banggalah pada setiap langkah kecil yang berhasil kamu lalui,
+ dan ingatlah bahwa kamu juga pantas mendapatkan kebahagiaan.
+
+I'm cheering for u, always. 💙
+
+</p>
+
+<button onclick="next()">
+
+Masih Ada lagii
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- Halaman 5 -->
+
+<section class="page">
+
+<div class="card">
+
+<h1>Terima Kasih 🤍</h1>
+
+<p>
+
+Semoga apa pun yang terjadi nanti kedepan nyaa,
+
+kamu selalu bahagiaa yaaa.
+
+Dan semoga website kecil ini
+
+bisa bikin kamu semangat lagi...
+
+😊
+
+</p>
+
+<button onclick="location.reload()">
+
+Ulangi
+
+</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+let index=0;
+
+const pages=[...document.querySelectorAll(".page")];
+
+const music=document.getElementById("music");
+
+function next(){
+
+if(index==0){
+
+music.play().catch(()=>{});
+
+}
+
+pages[index].classList.remove("active");
+
+index=Math.min(index+1,pages.length-1);
+
+pages[index].classList.add("active");
+
+}
+
+setInterval(()=>{
+
+const h=document.createElement("span");
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(16+Math.random()*18)+"px";
+
+document.getElementById("hearts").appendChild(h);
+
+h.animate([
+
+{transform:"translateY(0)"},
+
+{transform:"translateY(-120vh)"}
+
+],{
+
+duration:7000
+
+});
+
+setTimeout(()=>{
+
+h.remove();
+
+},7000);
+
+},450);
+
+</script>
+
+</body>
+</html>
